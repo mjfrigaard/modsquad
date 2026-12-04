@@ -4,6 +4,8 @@
 
 - [Mastering Shiny: Shiny modules
   (apps)](https://mjfrigaard.github.io/modsquad/articles/apps.md):
+- [Code
+  complexity](https://mjfrigaard.github.io/modsquad/articles/complexity.md):
 - [shinytest2
   setup](https://mjfrigaard.github.io/modsquad/articles/shinytest2-setup.md):
 - [testServer

@@ -27,7 +27,7 @@ testthat::test_that("find_vars", {
 })
 #> 
 #>     find_vars: is.double() 
-#> Test passed with 1 success 🥇.
+#> Test passed with 1 success 🌈.
 ```
 
 Test function (`is.character`)
@@ -89,5 +89,5 @@ testthat::test_that("find_vars", {
 })
 #> 
 #>     find_vars: error: filter 
-#> Test passed with 1 success 🎊.
+#> Test passed with 1 success 🌈.
 ```

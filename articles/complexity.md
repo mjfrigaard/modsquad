@@ -57,13 +57,13 @@ Any function or R6 class whose name never appears in a file under
 `tests/` is listed below.
 
 - `selectDataVarUI`
-- `datasetInput`
 - `selectVarInput`
-- `histogramServer`
-- `histogramOutput`
+- `datasetInput`
 - `DataVarUI`
 - `DataVarServer`
 - `selectDataVarApp2`
+- `histogramServer`
+- `histogramOutput`
 
 This list comes from a name match, not line coverage. A function called
 only through another function is listed, and so is a Shiny module tested

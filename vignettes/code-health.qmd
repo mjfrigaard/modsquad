@@ -1,0 +1,86 @@
+---
+title: "Code health"
+vignette: >
+  %\VignetteIndexEntry{Code health}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Run the tests and coverage only when pkgdown builds the site, so
+# R CMD check does not run the whole suite again.
+run_tests <- identical(Sys.getenv("IN_PKGDOWN"), "true") &&
+  requireNamespace("covr", quietly = TRUE) &&
+  requireNamespace("shinytest2", quietly = TRUE)
+knitr::opts_chunk$set(eval = run_tests)
+```
+
+```{r}
+#| label: not-run
+#| eval: !expr '!run_tests'
+#| echo: false
+#| results: asis
+cat("> This vignette was built outside pkgdown, so the tests and coverage did not run.\n")
+```
+
+## Tests
+
+The tests are in three layers:
+
+* Unit tests (`testthat`): the `find_vars()` helper, run directly with no mocks
+* Module tests (`shiny::testServer()`): the module servers (`datasetServer()`, `selectVarServer()`, and `selectDataVarServer()`) and the demo app functions, which set inputs and check the returned reactive values
+* App tests (`shinytest2`): system tests on the demo apps in `inst/dev` (`datasetApp`, `selectVarApp`, `histogramApp`, and `gghistApp`) in a headless browser, which check the inputs, the exported reactive values, the logged input changes, and the `gghistApp` plot snapshot
+
+The `shinytest2` tests need a Chromium-based browser. If `chromote` cannot find one, point it at the browser with `CHROMOTE_CHROME` (for example, `/usr/bin/brave-browser`). The app tests pass the demo app folders from the installed package (`system.file("dev", ..., package = "modsquad")`) to `shinytest2::AppDriver$new()`, so they run against the installed package during `R CMD check` and `covr`. `AppDriver` skips them on CRAN; set `NOT_CRAN` before measuring coverage so `covr` counts the app code they reach:
+
+```{r}
+#| label: not_cran
+Sys.setenv(NOT_CRAN = "true")
+```
+
+Run the tests, then measure line coverage with `covr`:
+
+```{r}
+#| label: test_local
+testthat::test_local("..", reporter = "summary")
+```
+
+```{r}
+#| label: package_coverage
+cov <- covr::package_coverage("..")
+cov
+```
+
+```{r}
+#| label: zero_coverage
+covr::zero_coverage(cov)
+```
+
+Write the coverage as a markdown table:
+
+```{r}
+#| label: coverage_to_markdown
+#| results: asis
+cat(covr::coverage_to_markdown(cov), sep = "\n")
+```
+
+Add branch coverage to see which branches of each `if` and `switch()` the tests take:
+
+```{r}
+#| label: branch_coverage
+options(covr.branch_coverage = TRUE)
+cov <- covr::package_coverage("..")
+```
+
+```{r}
+#| label: tally_coverage
+knitr::kable(covr::tally_coverage(cov, by = "branch"), row.names = FALSE)
+```
+
+`vignette("code-complexity")` covers the size and complexity of the code.

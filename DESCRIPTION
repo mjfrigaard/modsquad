@@ -24,17 +24,20 @@ Imports:
     shinytest2
 Suggests: 
     chromote,
+    covr,
     datasets,
+    glockr,
     knitr,
+    quarto,
     remotes,
     rmarkdown,
     stackcallr,
     testthat,
     vdiffr
-Remotes: 
-    mjfrigaard/stackcallr
-VignetteBuilder: 
-    knitr
+Remotes:  
+    mjfrigaard/stackcallr,
+    mjfrigaard/glockr
+VignetteBuilder: knitr, quarto
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)

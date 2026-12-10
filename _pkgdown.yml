@@ -112,3 +112,9 @@ navbar:
     - text: "Mastering Shiny: shiny modules (apps)"
     - text: Apps
       href: articles/apps.html
+    - text: -------
+    - text: Code quality
+    - text: Code health
+      href: articles/code-health.html
+    - text: Code complexity
+      href: articles/code-complexity.html

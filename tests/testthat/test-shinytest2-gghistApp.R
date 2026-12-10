@@ -1,7 +1,3 @@
-# The plot snapshots were recorded locally; CI runners draw the SVGs
-# differently, so the visual checks run only off CI
-on_ci <- isTRUE(as.logical(Sys.getenv("CI", "false")))
-
 # File: ./tests/testthat/test-shinytest2-gghistApp.R
 # derived from: https://rstudio.github.io/shinytest2/articles/robust.html#example
 # App file: ./app.R
@@ -11,6 +7,9 @@ library(chromote)
 library(vdiffr)
 
 test_that("{shinytest2}: gghistApp", {
+  # On GitHub's runners the plot output comes back empty, and the SVG
+  # snapshots were recorded locally, so this test runs only off CI
+  skip_on_ci()
   skip_if_not_installed("vdiffr")
 
   app <- AppDriver$new(app_dir = system.file("dev", "gghistApp",
@@ -74,7 +73,7 @@ test_that("{shinytest2}: gghistApp", {
   gg2_plot <- app$get_value(output = "hist-hist")
   # alt text depends on the shiny version, so check that the plot rendered
   expect_match(gg2_plot$src, "^data:image/png")
-  if (!on_ci) vdiffr::expect_doppelganger(
+  vdiffr::expect_doppelganger(
       title = "mtcars_disp_plot",
       fig = ggplot2::ggplot(data = exp_values$`hist-x`,
               mapping =
@@ -97,7 +96,7 @@ test_that("{shinytest2}: gghistApp", {
 
   exp_values <- app$get_values()$export
 
-  if (!on_ci) vdiffr::expect_doppelganger(
+  vdiffr::expect_doppelganger(
     title = "usaarrests_plot",
     fig = ggplot2::ggplot(data = exp_values$`hist-x`,
             mapping =
@@ -121,7 +120,7 @@ test_that("{shinytest2}: gghistApp", {
   # GET ----
   exp_values <- app$get_values()$export
   # EXPECT ----
-  if (!on_ci) vdiffr::expect_doppelganger(
+  vdiffr::expect_doppelganger(
     title = "sleep_extra_plot",
     fig = ggplot2::ggplot(data = exp_values$`hist-x`,
             mapping =

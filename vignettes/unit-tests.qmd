@@ -1,9 +1,8 @@
 ---
 title: "Unit tests"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Unit tests}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

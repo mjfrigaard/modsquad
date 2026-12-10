@@ -1,9 +1,8 @@
 ---
 title: "testServer tests"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{testServer tests}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

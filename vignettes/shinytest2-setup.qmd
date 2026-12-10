@@ -1,9 +1,8 @@
 ---
 title: "shinytest2 setup"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{shinytest2 setup}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

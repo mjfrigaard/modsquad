@@ -34,10 +34,10 @@ Suggests:
     stackcallr,
     testthat,
     vdiffr
-Remotes:  
+Remotes: 
     mjfrigaard/stackcallr,
     mjfrigaard/glockr
-VignetteBuilder: knitr, quarto
+VignetteBuilder: quarto
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)

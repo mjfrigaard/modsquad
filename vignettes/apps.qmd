@@ -1,9 +1,8 @@
 ---
 title: "Mastering Shiny: Shiny modules (apps)"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Mastering Shiny: Shiny modules (apps)}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

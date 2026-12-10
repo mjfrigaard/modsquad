@@ -72,7 +72,8 @@ test_that("{shinytest2}: gghistApp", {
   # print(str(exp_values))
   # Verify plot ----
   gg2_plot <- app$get_value(output = "hist-hist")
-  expect_equal(gg2_plot$alt, "Plot object")
+  # alt text depends on the shiny version, so check that the plot rendered
+  expect_match(gg2_plot$src, "^data:image/png")
   if (!on_ci) vdiffr::expect_doppelganger(
       title = "mtcars_disp_plot",
       fig = ggplot2::ggplot(data = exp_values$`hist-x`,

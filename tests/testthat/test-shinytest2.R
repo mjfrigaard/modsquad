@@ -1,6 +1,8 @@
 library(shinytest2)
 
 test_that("{shinytest2} recording: histogramApp", {
+  # The recording drives the root app.R, which only the source package has
+  skip_if_not(file.exists(test_path("..", "..", "app.R")), "app.R is not available")
   app <- AppDriver$new(name = "histogramApp", height = 657, width = 1069)
   app$set_inputs(`data-dataset` = "attitude")
   app$set_inputs(`var-var` = "privileges")
